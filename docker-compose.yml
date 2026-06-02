@@ -1,0 +1,10 @@
+services:
+  upload-service:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - GCS_BUCKET_NAME=tldr-redsylx-bucket
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/service-account.json
+    volumes:
+      - ./service-account.json:/app/service-account.json
