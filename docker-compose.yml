@@ -5,6 +5,10 @@ services:
       - "5000:5000"
     environment:
       - GCS_BUCKET_NAME=tldr-redsylx-bucket
+      - GCP_PROJECT=your-gcp-project
+      - GCP_LOCATION=asia-southeast2
+      - QUEUE_NAME=your-queue-name
+      - CLOUD_TASKS_TARGET_URL=https://something.com
       - GOOGLE_APPLICATION_CREDENTIALS=/app/service-account.json
     volumes:
       - ./service-account.json:/app/service-account.json
